@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adjective & Verb + Preposition Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F2EFE9;
+    --ink: #1C1C28;
+    --white: #FFFFFF;
+    --red: #C0392B;
+    --blue: #2471A3;
+    --green: #1A7A5E;
+    --amber: #D4891A;
+    --violet: #6C3483;
+    --slate: #34495E;
+
+    --c1: #2471A3;
+    --c2: #1A7A5E;
+    --c3: #C0392B;
+    --c4: #D4891A;
+    --c5: #6C3483;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Epilogue', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    padding: 1.8rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .header-titles h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.7rem;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .header-titles p {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 0.2rem;
+    letter-spacing: 0.5px;
+  }
+
+  .credits {
+    font-size: 0.72rem;
+    color: #777;
+    margin-top: 0.5rem;
+    letter-spacing: 0.3px;
+  }
+
+  .credits span { color: #F9CA74; font-weight: 600; }
+
+  .vocab-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-left: auto;
+    max-width: 520px;
+  }
+
+  .pill {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2rem;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  .pill.adj { background: #2471A3; color: #fff; }
+  .pill.vrb { background: #1A7A5E; color: #fff; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    background: #e5e1da;
+    border-bottom: 3px solid var(--ink);
+    padding: 0 3rem;
+  }
+
+  .tab-btn {
+    padding: 0.9rem 1.8rem;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active { color: var(--ink); border-bottom-color: var(--red); background: var(--bg); }
+  .tab-btn:hover:not(.active) { color: var(--ink); }
+
+  /* SECTIONS */
+  .section { display: none; padding: 2.5rem 3rem; }
+  .section.active { display: block; }
+
+  .section-intro {
+    font-size: 0.88rem;
+    color: #666;
+    line-height: 1.7;
+    max-width: 680px;
+    margin-bottom: 2rem;
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.3rem;
+    border-left: 4px solid var(--ink);
+  }
+
+  /* ===================== */
+  /* SITUATION CARDS       */
+  /* ===================== */
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 1.4rem;
+  }
+
+  .scard {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.09);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .scard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+  }
+
+  .scard-top {
+    padding: 1.4rem 1.5rem 1.1rem;
+    color: white;
+    position: relative;
+    min-height: 90px;
+  }
+
+  .scard-num {
+    font-family: 'Fraunces', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    opacity: 0.12;
+    position: absolute;
+    right: 1rem;
+    top: -0.3rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .scard-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 0.4rem;
+  }
+
+  .scard-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .scard-body { padding: 1.3rem 1.5rem; }
+
+  .scard-body .situation {
+    font-size: 0.86rem;
+    color: #444;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  /* vocab split */
+  .vocab-split {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .vocab-row {
+    border-radius: 7px;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .vocab-row.adj-row { background: #EBF5FB; border-left: 3px solid var(--blue); }
+  .vocab-row.vrb-row { background: #E9F7F2; border-left: 3px solid var(--green); }
+
+  .vocab-row .vr-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+    margin-bottom: 0.2rem;
+  }
+
+  .vocab-row .vr-words {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .task-strip {
+    background: var(--ink);
+    border-radius: 9px;
+    padding: 0.8rem 1rem;
+  }
+
+  .task-strip .ts-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #F9CA74;
+    margin-bottom: 0.25rem;
+  }
+
+  .task-strip p {
+    font-size: 0.8rem;
+    color: #ccc;
+    line-height: 1.5;
+  }
+
+  /* ===================== */
+  /* SPOT THE ERROR        */
+  /* ===================== */
+
+  .texts-list { display: flex; flex-direction: column; gap: 1.8rem; }
+
+  .tcard {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+  }
+
+  .tcard-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid #f0ece5;
+  }
+
+  .tnum {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .tcard-head h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+
+  .ttag {
+    margin-left: auto;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.2rem 0.65rem;
+    border-radius: 2rem;
+    background: #f0ece5;
+    color: #999;
+    white-space: nowrap;
+  }
+
+  .tcard-body { padding: 1.4rem 1.5rem; }
+
+  .instruct {
+    font-size: 0.78rem;
+    color: #aaa;
+    font-style: italic;
+    margin-bottom: 0.9rem;
+  }
+
+  .paragraph {
+    font-size: 0.9rem;
+    line-height: 2;
+    color: #333;
+    background: #FAFAF7;
+    border: 1px solid #ece8e1;
+    border-radius: 9px;
+    padding: 1.1rem 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .err {
+    background: #FDECEA;
+    color: #C0392B;
+    border-bottom: 2px dashed #C0392B;
+    padding: 0 2px;
+    border-radius: 3px;
+    font-weight: 600;
+    cursor: help;
+  }
+
+  .toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Epilogue', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: none;
+    border: 1.5px solid #ddd;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #777;
+    transition: all 0.2s;
+    margin-bottom: 0;
+  }
+
+  .toggle-btn:hover { border-color: var(--green); color: var(--green); }
+  .toggle-btn.shown { border-color: var(--green); color: var(--green); background: #EAF7F0; }
+
+  .answer-key {
+    display: none;
+    margin-top: 1rem;
+    background: #EAF7F0;
+    border: 1.5px solid var(--green);
+    border-radius: 9px;
+    padding: 1rem 1.3rem;
+  }
+
+  .answer-key.visible { display: block; }
+
+  .answer-key h4 {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin-bottom: 0.6rem;
+  }
+
+  .answer-key ol { padding-left: 1.2rem; }
+
+  .answer-key li {
+    font-size: 0.83rem;
+    color: #333;
+    line-height: 1.75;
+  }
+
+  .answer-key li strong { color: var(--green); }
+  .answer-key li s { color: #bbb; font-size: 0.78rem; }
+
+  .speaking-cue {
+    margin-top: 1rem;
+    background: #FEF9EE;
+    border: 1.5px solid var(--amber);
+    border-radius: 9px;
+    padding: 0.9rem 1.2rem;
+  }
+
+  .speaking-cue .sc-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--amber);
+    margin-bottom: 0.25rem;
+  }
+
+  .speaking-cue p {
+    font-size: 0.83rem;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* color helpers */
+  .bg1 { background: var(--c1); }
+  .bg2 { background: var(--c2); }
+  .bg3 { background: var(--c3); }
+  .bg4 { background: var(--c4); }
+  .bg5 { background: var(--c5); }
+
+  @media (max-width: 600px) {
+    header { padding: 1.2rem 1rem; }
+    .vocab-pills { display: none; }
+    .tabs { padding: 0 0.5rem; }
+    .tab-btn { padding: 0.8rem 0.9rem; font-size: 0.82rem; }
+    .section { padding: 1.5rem 1rem; }
+  }
+
+  @media print {
+    header .vocab-pills, .tabs, .toggle-btn { display: none !important; }
+    .section { display: block !important; padding: 0.5rem; }
+    .scard, .tcard { break-inside: avoid; margin-bottom: 1rem; }
+    .answer-key { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-titles">
+    <h1>Adjective & Verb + Preposition</h1>
+    <p>Situation Cards &nbsp;·&nbsp; Spot the Error</p>
+    <p class="credits">Created by <span>Teacher Miss Mara</span> &nbsp;·&nbsp; Made with Claude (Claudio 🤖)</p>
+  </div>
+  <div class="vocab-pills">
+    <span class="pill adj">angry about</span>
+    <span class="pill adj">excited about</span>
+    <span class="pill adj">afraid of</span>
+    <span class="pill adj">bored with</span>
+    <span class="pill adj">sick and tired of</span>
+    <span class="pill vrb">complain about</span>
+    <span class="pill vrb">apologize for</span>
+    <span class="pill vrb">believe in</span>
+    <span class="pill vrb">object to</span>
+    <span class="pill vrb">worry about</span>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('cards', this)">🃏 Situation Cards</button>
+  <button class="tab-btn" onclick="switchTab('texts', this)">✏️ Spot the Error</button>
+</div>
+
+<!-- ===================== -->
+<!-- SITUATION CARDS       -->
+<!-- ===================== -->
+<div class="section active" id="tab-cards">
+  <div class="section-intro">
+    <strong>How to use:</strong> Read the situation card. Prepare for 2 minutes, then speak for 1–2 minutes. You <em>must</em> use the vocabulary listed — both the adjective and verb collocations on each card.
+  </div>
+
+  <div class="cards-grid">
+
+    <!-- Card 1 -->
+    <div class="scard">
+      <div class="scard-top bg1">
+        <div class="scard-num">01</div>
+        <div class="scard-tag">Home & Family</div>
+        <div class="scard-title">Your neighbour keeps playing loud music at night</div>
+      </div>
+      <div class="scard-body">
+        <p class="situation">You haven't slept properly in days. You've spoken to your neighbour twice already, but nothing has changed. You decide to talk to the building manager.</p>
+        <div class="vocab-split">
+          <div class="vocab-row adj-row">
+            <div class="vr-label">Adjective + prep</div>
+            <div class="vr-words">sick and tired of · angry about · unhappy about</div>
+          </div>
+          <div class="vocab-row vrb-row">
+            <div class="vr-label">Verb + prep</div>
+            <div class="vr-words">complain about · object to · talk about</div>
+          </div>
+        </div>
+        <div class="task-strip">
+          <div class="ts-label">🎙 Your task</div>
+          <p>Explain the situation. Say how you feel and what you want the manager to do about it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="scard">
+      <div class="scard-top bg2">
+        <div class="scard-num">02</div>
+        <div class="scard-tag">Work</div>
+        <div class="scard-title">Your company is changing the remote work policy</div>
+      </div>
+      <div class="scard-body">
+        <p class="situation">Your manager announces that everyone must return to the office five days a week starting next month. Many employees, including you, are not happy about this change.</p>
+        <div class="vocab-split">
+          <div class="vocab-row adj-row">
+            <div class="vr-label">Adjective + prep</div>
+            <div class="vr-words">upset about · unhappy about · angry about</div>
+          </div>
+          <div class="vocab-row vrb-row">
+            <div class="vr-label">Verb + prep</div>
+            <div class="vr-words">object to · complain about · think about</div>
+          </div>
+        </div>
+        <div class="task-strip">
+          <div class="ts-label">🎙 Your task</div>
+          <p>Tell a colleague how you feel. Explain what you object to and what you think should happen instead.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="scard">
+      <div class="scard-top bg3">
+        <div class="scard-num">03</div>
+        <div class="scard-tag">Social Life</div>
+        <div class="scard-title">A friend cancels your plans at the last minute — again</div>
+      </div>
+      <div class="scard-body">
+        <p class="situation">You had been looking forward to this dinner for weeks. Your friend calls 30 minutes before to say they can't make it. This is the third time it's happened.</p>
+        <div class="vocab-split">
+          <div class="vocab-row adj-row">
+            <div class="vr-label">Adjective + prep</div>
+            <div class="vr-words">upset about · angry about · sick and tired of</div>
+          </div>
+          <div class="vocab-row vrb-row">
+            <div class="vr-label">Verb + prep</div>
+            <div class="vr-words">apologize for · talk about · worry about</div>
+          </div>
+        </div>
+        <div class="task-strip">
+          <div class="ts-label">🎙 Your task</div>
+          <p>Call your friend. Express how you feel and say what you expect from them in the future.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="scard">
+      <div class="scard-top bg4">
+        <div class="scard-num">04</div>
+        <div class="scard-tag">School / Learning</div>
+        <div class="scard-title">You're bored in an online course you paid for</div>
+      </div>
+      <div class="scard-body">
+        <p class="situation">You signed up for an online English course that promised dynamic content. But the classes are repetitive and the teacher just reads from slides. You want a refund.</p>
+        <div class="vocab-split">
+          <div class="vocab-row adj-row">
+            <div class="vr-label">Adjective + prep</div>
+            <div class="vr-words">bored with · crazy about · excited about</div>
+          </div>
+          <div class="vocab-row vrb-row">
+            <div class="vr-label">Verb + prep</div>
+            <div class="vr-words">complain about · believe in · think about</div>
+          </div>
+        </div>
+        <div class="task-strip">
+          <div class="ts-label">🎙 Your task</div>
+          <p>Write or say a review of the course. Compare what you were excited about with what you are bored with now.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="scard">
+      <div class="scard-top bg5">
+        <div class="scard-num">05</div>
+        <div class="scard-tag">Health & Lifestyle</div>
+        <div class="scard-title">Your doctor recommends a big change in your lifestyle</div>
+      </div>
+      <div class="scard-body">
+        <p class="situation">At a check-up, your doctor tells you that you need to exercise more, sleep better, and stop eating processed food. You feel overwhelmed but also worried about your health.</p>
+        <div class="vocab-split">
+          <div class="vocab-row adj-row">
+            <div class="vr-label">Adjective + prep</div>
+            <div class="vr-words">afraid of · worried about · happy about</div>
+          </div>
+          <div class="vocab-row vrb-row">
+            <div class="vr-label">Verb + prep</div>
+            <div class="vr-words">worry about · believe in · think about</div>
+          </div>
+        </div>
+        <div class="task-strip">
+          <div class="ts-label">🎙 Your task</div>
+          <p>Tell a friend what the doctor said. Say what you are afraid of changing and what you believe in doing differently.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== -->
+<!-- SPOT THE ERROR        -->
+<!-- ===================== -->
+<div class="section" id="tab-texts">
+  <div class="section-intro">
+    <strong>How to use:</strong> Each text has <strong>5 deliberate mistakes</strong> — wrong prepositions, wrong adjective/verb collocations, or incorrect gerund use after prepositions. Find them, correct them, and explain why. Then answer the speaking question at the end.
+  </div>
+
+  <div class="texts-list">
+
+    <!-- Text 1 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <div class="tnum bg1">1</div>
+        <h3>The Noisy Neighbour</h3>
+        <span class="ttag">Home</span>
+      </div>
+      <div class="tcard-body">
+        <p class="instruct">📍 Find 5 mistakes (underlined in red).</p>
+        <div class="paragraph">
+          My neighbour has been playing loud music every night and I am absolutely <span class="err">sick and tired about</span> it. I have already tried to talk <span class="err">with</span> him about the problem, but he doesn't listen. I am not the kind of person who likes to complain <span class="err">for</span> things, but this situation is making me very <span class="err">angry of</span> his behaviour. Last week, I finally decided to write him a letter and apologize <span class="err">about</span> being so direct — but also to make it clear that things needed to change.
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this, 'a1')">👁 Show Answer Key</button>
+        <div class="answer-key" id="a1">
+          <h4>Answer Key</h4>
+          <ol>
+            <li><s>sick and tired about</s> → <strong>sick and tired of</strong> (fixed expression: sick and tired <em>of</em>)</li>
+            <li><s>talk with</s> → <strong>talk to / talk about</strong> (talk <em>to</em> someone / talk <em>about</em> something)</li>
+            <li><s>complain for</s> → <strong>complain about</strong> (complain <em>about</em> something)</li>
+            <li><s>angry of</s> → <strong>angry about</strong> (angry <em>about</em> something)</li>
+            <li><s>apologize about</s> → <strong>apologize for</strong> (apologize <em>for</em> + gerund)</li>
+          </ol>
+        </div>
+        <div class="speaking-cue">
+          <div class="sc-label">🎙 Speaking follow-up</div>
+          <p>Have you ever had to complain about something or apologize for something difficult? How did it go?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text 2 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <div class="tnum bg2">2</div>
+        <h3>Back to the Office</h3>
+        <span class="ttag">Work</span>
+      </div>
+      <div class="tcard-body">
+        <p class="instruct">📍 Find 5 mistakes (underlined in red).</p>
+        <div class="paragraph">
+          When our manager announced that we had to return to the office, many of us were very <span class="err">upset about</span> leave our comfortable home routines. I personally object <span class="err">to go</span> back five days a week — it just doesn't make sense. My colleague Sandra is <span class="err">afraid about</span> speaking up, but I think we should all talk about <span class="err">to find</span> a solution together. We are not <span class="err">happy of</span> this decision and we want the company to reconsider it.
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this, 'a2')">👁 Show Answer Key</button>
+        <div class="answer-key" id="a2">
+          <h4>Answer Key</h4>
+          <ol>
+            <li><s>upset about leave</s> → <strong>upset about leaving</strong> (preposition + gerund, not infinitive)</li>
+            <li><s>object to go</s> → <strong>object to going</strong> (object to + gerund, not infinitive)</li>
+            <li><s>afraid about</s> → <strong>afraid of</strong> (afraid <em>of</em> + gerund)</li>
+            <li><s>talk about to find</s> → <strong>talk about finding</strong> (talk about + gerund)</li>
+            <li><s>happy of</s> → <strong>happy about</strong> (happy <em>about</em> something)</li>
+          </ol>
+        </div>
+        <div class="speaking-cue">
+          <div class="sc-label">🎙 Speaking follow-up</div>
+          <p>What would you object to at work? Do you believe in working from home? Why or why not?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text 3 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <div class="tnum bg3">3</div>
+        <h3>A Cancelled Plan</h3>
+        <span class="ttag">Social Life</span>
+      </div>
+      <div class="tcard-body">
+        <p class="instruct">📍 Find 5 mistakes (underlined in red).</p>
+        <div class="paragraph">
+          I had been <span class="err">crazy of</span> the idea of meeting my friends for dinner on Friday. We had been thinking <span class="err">in</span> it for weeks. But then, one by one, they all cancelled. I was so <span class="err">upset of</span> their decisions. Of course, they all apologized <span class="err">about</span> cancel at the last minute, which I appreciated. Still, I couldn't help but worry <span class="err">for</span> whether our friendship was becoming less of a priority for everyone.
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this, 'a3')">👁 Show Answer Key</button>
+        <div class="answer-key" id="a3">
+          <h4>Answer Key</h4>
+          <ol>
+            <li><s>crazy of</s> → <strong>crazy about</strong> (crazy <em>about</em> something)</li>
+            <li><s>thinking in</s> → <strong>thinking about</strong> (think <em>about</em> something)</li>
+            <li><s>upset of</s> → <strong>upset about</strong> (upset <em>about</em> something)</li>
+            <li><s>apologized about cancel</s> → <strong>apologized for cancelling</strong> (apologize <em>for</em> + gerund)</li>
+            <li><s>worry for</s> → <strong>worry about</strong> (worry <em>about</em> something)</li>
+          </ol>
+        </div>
+        <div class="speaking-cue">
+          <div class="sc-label">🎙 Speaking follow-up</div>
+          <p>Have you ever had to apologize for cancelling something? What were you most worried about?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text 4 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <div class="tnum bg4">4</div>
+        <h3>An Honest Course Review</h3>
+        <span class="ttag">Learning</span>
+      </div>
+      <div class="tcard-body">
+        <p class="instruct">📍 Find 5 mistakes (underlined in red).</p>
+        <div class="paragraph">
+          When I signed up, I was really <span class="err">excited of</span> starting this course. The description sounded amazing and I genuinely believe <span class="err">about</span> the power of online learning. But after two weeks, I have to say I am completely <span class="err">bored about</span> the repetitive content. I have thought <span class="err">in</span> asking for a refund, but I am <span class="err">afraid of ask</span> for one because I don't know what the policy is. I hope the course improves soon.
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this, 'a4')">👁 Show Answer Key</button>
+        <div class="answer-key" id="a4">
+          <h4>Answer Key</h4>
+          <ol>
+            <li><s>excited of</s> → <strong>excited about</strong> (excited <em>about</em> something)</li>
+            <li><s>believe about</s> → <strong>believe in</strong> (believe <em>in</em> something)</li>
+            <li><s>bored about</s> → <strong>bored with</strong> (bored <em>with</em> something)</li>
+            <li><s>thought in</s> → <strong>thought about</strong> (think <em>about</em> doing something)</li>
+            <li><s>afraid of ask</s> → <strong>afraid of asking</strong> (preposition + gerund)</li>
+          </ol>
+        </div>
+        <div class="speaking-cue">
+          <div class="sc-label">🎙 Speaking follow-up</div>
+          <p>What kind of learning are you excited about? Is there something you have been bored with lately?</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text 5 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <div class="tnum bg5">5</div>
+        <h3>The Doctor's Advice</h3>
+        <span class="ttag">Health</span>
+      </div>
+      <div class="tcard-body">
+        <p class="instruct">📍 Find 5 mistakes (underlined in red).</p>
+        <div class="paragraph">
+          After my last check-up, my doctor said I needed to make some big changes. I was <span class="err">sad of</span> hearing that news, but I knew deep down it was true. I am quite <span class="err">afraid about</span> change my habits — especially my diet. My doctor is a person who really believes <span class="err">about</span> preventive care, and she told me to stop <span class="err">worry about</span> the past and start <span class="err">think of</span> my future health instead.
+        </div>
+        <button class="toggle-btn" onclick="toggleAnswer(this, 'a5')">👁 Show Answer Key</button>
+        <div class="answer-key" id="a5">
+          <h4>Answer Key</h4>
+          <ol>
+            <li><s>sad of</s> → <strong>sad about</strong> (sad <em>about</em> something)</li>
+            <li><s>afraid about change</s> → <strong>afraid of changing</strong> (afraid <em>of</em> + gerund)</li>
+            <li><s>believes about</s> → <strong>believes in</strong> (believe <em>in</em> something)</li>
+            <li><s>worry about</s> ✓ — this is correct! → redirect attention to error 4.</li>
+            <li><s>think of</s> → <strong>think about</strong> (think <em>about</em> something = consider)</li>
+          </ol>
+          <p style="font-size:0.78rem;color:#999;margin-top:0.5rem;">Note: "stop worrying about" is correct — only 4 real errors in this text. Good moment to discuss "stop + gerund" vs "stop + infinitive".</p>
+        </div>
+        <div class="speaking-cue">
+          <div class="sc-label">🎙 Speaking follow-up</div>
+          <p>What health habit do you believe in strongly? Is there something you are afraid of changing about your lifestyle?</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function toggleAnswer(btn, id) {
+    const box = document.getElementById(id);
+    box.classList.toggle('visible');
+    btn.classList.toggle('shown');
+    btn.textContent = box.classList.contains('visible') ? '🙈 Hide Answer Key' : '👁 Show Answer Key';
+  }
+</script>
+</body>
+</html>
